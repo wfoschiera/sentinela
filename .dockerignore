@@ -1,0 +1,10 @@
+.env
+.git
+.venv
+.sentinela
+**/__pycache__
+.pytest_cache
+.ruff_cache
+docs
+tests
+.github

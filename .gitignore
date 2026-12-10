@@ -1,0 +1,20 @@
+# Segredos: nunca vão para o git (veja .env.example)
+.env
+
+# Estado local do bot: cache do Earth Engine, log do agente, chats autorizados, gráficos salvos
+.sentinela/
+
+# Ambientes e caches do Python
+.venv/
+__pycache__/
+*.py[oc]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Arquivos de trava do GeoPackage (o QGIS cria enquanto edita)
+*.gpkg-shm
+*.gpkg-wal

@@ -1,0 +1,26 @@
+# docker compose up -d --build        liga o bot e mantém ligado (volta sozinho depois de reiniciar a máquina)
+# docker compose logs -f               acompanha o log
+# docker compose run --rm bot sentinela doctor
+# Antes: crie o .env e faça o login no Earth Engine na máquina (README, passos 2 e 3).
+services:
+  bot:
+    build: .
+    image: sentinela
+    restart: unless-stopped
+    volumes:
+      - type: bind
+        source: ./.env
+        target: /app/.env
+        read_only: true
+        bind:
+          create_host_path: false # sem .env, falha com erro em vez de criar uma pasta vazia
+      - type: bind
+        source: ${HOME}/.config/earthengine
+        target: /home/sentinela/.config/earthengine
+        read_only: true
+        bind:
+          create_host_path: false
+      - estado:/app/.sentinela
+
+volumes:
+  estado:
