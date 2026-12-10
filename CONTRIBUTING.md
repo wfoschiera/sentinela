@@ -21,7 +21,14 @@ uv run ruff check
 uv run ruff format --check
 ```
 
-O CI roda os mesmos comandos em Python 3.12 e 3.13, mais o gitleaks em todo o histórico.
+A `main` é protegida: toda mudança entra por pull request, e o merge só é liberado com a branch atualizada e os
+quatro checks do CI verdes:
+
+| Check | O que roda |
+|---|---|
+| `Lint and format` | `ruff check` e `ruff format --diff` |
+| `Tests (Python 3.12)` e `Tests (Python 3.13)` | `pytest` |
+| `Secrets (gitleaks)` | gitleaks em todo o histórico |
 
 ## Regras do projeto
 
