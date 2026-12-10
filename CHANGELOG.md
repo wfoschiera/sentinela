@@ -3,7 +3,7 @@
 Mudanças relevantes do projeto, no formato [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As versões
 seguem o [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
-## [0.1.0] - não lançada
+## [0.1.0] - 2026-12-09
 
 Primeira versão pública: o código da palestra do DevFest Nortão 2026, preparado para qualquer pessoa rodar.
 
