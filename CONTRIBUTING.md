@@ -30,6 +30,16 @@ quatro checks do CI verdes:
 | `Tests (Python 3.12)` e `Tests (Python 3.13)` | `pytest` |
 | `Secrets (gitleaks)` | gitleaks em todo o histórico |
 
+Um quinto check, `Vulnerabilities (osv-scanner, non-blocking)`, confere o `uv.lock` na base de vulnerabilidades do
+[osv.dev](https://osv.dev) com a action oficial do [OSV-Scanner](https://github.com/google/osv-scanner). Ele **não
+bloqueia o merge**: o que encontrar aparece como uma anotação no `uv.lock` do pull request (marcada como erro, que é
+o formato do OSV-Scanner) e como tabela no resumo do job, com a versão que corrige cada pacote. Para rodar na sua
+máquina (precisa de Docker):
+
+```bash
+docker run --rm -v "$PWD:/src" ghcr.io/google/osv-scanner:v2.7.1 scan source --recursive /src
+```
+
 ## Regras do projeto
 
 - **O LLM é o intérprete, não a calculadora.** Número novo na resposta do bot precisa vir de uma ferramenta que
